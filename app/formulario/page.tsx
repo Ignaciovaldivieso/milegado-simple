@@ -467,10 +467,10 @@ export default function FormularioPage() {
                   <div key={s.number} className="flex flex-col items-center">
                     <div
                       className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${isCompleted
-                          ? 'bg-green-500 text-white shadow-lg scale-110'
-                          : isActive
-                            ? 'bg-blue-600 text-white shadow-xl scale-110 ring-4 ring-blue-200'
-                            : 'bg-white text-gray-400 border-2 border-gray-200'
+                        ? 'bg-green-500 text-white shadow-lg scale-110'
+                        : isActive
+                          ? 'bg-blue-600 text-white shadow-xl scale-110 ring-4 ring-blue-200'
+                          : 'bg-white text-gray-400 border-2 border-gray-200'
                         }`}
                     >
                       {isCompleted ? (
@@ -631,8 +631,12 @@ export default function FormularioPage() {
                     <div>
                       <p className="text-sm font-semibold text-blue-900 mb-1">Importante - Legislación Chilena</p>
                       <p className="text-sm text-blue-800">
-                        En Chile,Al menos 50 % es para tus herederos forzosos (legítima). Un 25 % adicional solo puede favorecer a hijos,
-                        cónyuge o ascendientes, y el 25 % restante puedes distribuirlo libremente."
+                        En Chile, la ley protege a tu familia más cercana. Si tienes hijos, cónyuge o padres con derecho a heredarte, tus bienes se dividen en tres partes:
+                        50 % legítima: es para tus herederos forzosos y no puedes cambiarla.
+                        25 % mejoras: solo puede favorecer a tus hijos, cónyuge o padres. Sirve, por ejemplo, para dar más a uno de ellos.
+                        25 % libre disposición: puedes dejarla a quien quieras, incluso a personas fuera de tu familia.
+                        Si no tienes herederos forzosos, puedes distribuir el 100 %.
+                        Si tienes ascendientes pero no hijos ni conyuges, la ley elimina la cuarta de mejoras, por lo que el 50 % va obligatorio a tus padres y el otro 50 % pasa a ser de libre disposición.
 
                       </p>
                     </div>
