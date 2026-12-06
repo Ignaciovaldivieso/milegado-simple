@@ -40,7 +40,7 @@ export default function FormularioPage() {
   const [user, setUser] = useState<any>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [isLoadingData, setIsLoadingData] = useState(false);
-  
+
   useEffect(() => {
     checkUser();
     loadEditData();
@@ -55,11 +55,11 @@ export default function FormularioPage() {
     // Obtener ID del testamento a editar desde URL
     const params = new URLSearchParams(window.location.search);
     const editId = params.get('edit');
-    
+
     if (editId) {
       setEditingId(editId);
       setIsLoadingData(true);
-      
+
       try {
         const { data, error } = await supabase
           .from('testamentos')
@@ -90,7 +90,7 @@ export default function FormularioPage() {
       }
     }
   };
-  
+
   const {
     register,
     handleSubmit,
@@ -105,7 +105,7 @@ export default function FormularioPage() {
 
   const nextStep = async () => {
     let fieldsToValidate: any[] = [];
-    
+
     if (step === 1) {
       fieldsToValidate = ['nombre', 'apellido', 'rut', 'fechaNacimiento', 'estadoCivil', 'direccion', 'ciudad'];
     } else if (step === 2) {
@@ -113,7 +113,7 @@ export default function FormularioPage() {
     } else if (step === 3) {
       fieldsToValidate = ['beneficiarios'];
     }
-    
+
     const isValid = await trigger(fieldsToValidate);
     if (isValid) {
       setStep(step + 1);
@@ -129,13 +129,13 @@ export default function FormularioPage() {
   const onSubmit = async (data: FormData) => {
     console.log('🔵 Iniciando generación de PDF...', data);
     setIsGenerating(true);
-    
+
     try {
       if (user) {
         if (editingId) {
           // ACTUALIZAR testamento existente
           console.log('💾 Actualizando testamento existente...');
-          
+
           const { error } = await supabase
             .from('testamentos')
             .update({
@@ -162,7 +162,7 @@ export default function FormularioPage() {
         } else {
           // CREAR nuevo testamento
           console.log('💾 Guardando nuevo testamento...');
-          
+
           const { error } = await supabase
             .from('testamentos')
             .insert([
@@ -191,7 +191,7 @@ export default function FormularioPage() {
       }
 
       console.log('🔵 Generando PDF con jsPDF...');
-      
+
       // Generar el PDF (código completo del PDF aquí - usar el mismo que antes)
       const doc = new jsPDF({
         orientation: 'portrait',
@@ -390,11 +390,11 @@ export default function FormularioPage() {
       doc.text(disclaimer, pageWidth / 2, y, { align: 'center' });
 
       console.log('🔵 PDF generado, iniciando descarga...');
-      
+
       doc.save(`testamento-${data.nombre}-${data.apellido}.pdf`);
-      
+
       console.log('✅ PDF descargado exitosamente');
-      
+
       if (user) {
         if (editingId) {
           alert('¡Testamento actualizado exitosamente! Puedes verlo en tu dashboard.');
@@ -405,7 +405,7 @@ export default function FormularioPage() {
       } else {
         alert('¡Testamento generado exitosamente! Revisa tu carpeta de descargas.\n\n💡 Tip: Regístrate para guardar tus testamentos en la nube.');
       }
-      
+
     } catch (error) {
       console.error('❌ Error completo:', error);
       alert('Hubo un error al generar el testamento. Revisa la consola (F12).');
@@ -451,7 +451,7 @@ export default function FormularioPage() {
             {/* Barra de fondo */}
             <div className="absolute top-5 left-0 right-0 h-1 bg-gray-200 rounded-full"></div>
             {/* Barra de progreso */}
-            <div 
+            <div
               className="absolute top-5 left-0 h-1 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full transition-all duration-500"
               style={{ width: `${progress}%` }}
             ></div>
@@ -465,14 +465,13 @@ export default function FormularioPage() {
 
                 return (
                   <div key={s.number} className="flex flex-col items-center">
-                    <div 
-                      className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
-                        isCompleted 
-                          ? 'bg-green-500 text-white shadow-lg scale-110' 
-                          : isActive 
-                          ? 'bg-blue-600 text-white shadow-xl scale-110 ring-4 ring-blue-200' 
-                          : 'bg-white text-gray-400 border-2 border-gray-200'
-                      }`}
+                    <div
+                      className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${isCompleted
+                          ? 'bg-green-500 text-white shadow-lg scale-110'
+                          : isActive
+                            ? 'bg-blue-600 text-white shadow-xl scale-110 ring-4 ring-blue-200'
+                            : 'bg-white text-gray-400 border-2 border-gray-200'
+                        }`}
                     >
                       {isCompleted ? (
                         <CheckCircle2 className="w-6 h-6" />
@@ -498,7 +497,7 @@ export default function FormularioPage() {
         {/* Form Card con animación */}
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="bg-white rounded-2xl shadow-xl p-8 md:p-12 transition-all duration-300 hover:shadow-2xl">
-            
+
             {/* Step 1: Datos Personales */}
             {step === 1 && (
               <div className="space-y-6 animate-slide-in">
@@ -632,8 +631,9 @@ export default function FormularioPage() {
                     <div>
                       <p className="text-sm font-semibold text-blue-900 mb-1">Importante - Legislación Chilena</p>
                       <p className="text-sm text-blue-800">
-                        En Chile, los hijos y el cónyuge son herederos forzosos y tienen derecho 
-                        a la "legítima" (al menos 50% de la herencia). El otro 50% puedes distribuirlo libremente.
+                        En Chile,Al menos 50 % es para tus herederos forzosos (legítima). Un 25 % adicional solo puede favorecer a hijos,
+                        cónyuge o ascendientes, y el 25 % restante puedes distribuirlo libremente."
+
                       </p>
                     </div>
                   </div>
@@ -729,8 +729,8 @@ export default function FormularioPage() {
                     <div>
                       <p className="font-bold text-yellow-900 mb-2">Importante - Validez Legal</p>
                       <p className="text-sm text-yellow-800">
-                        Este documento es un <strong>borrador de testamento</strong>. Para que tenga validez legal en Chile, 
-                        debes llevarlo a un <strong>notario público</strong> para firmarlo ante testigos conforme al 
+                        Este documento es un <strong>borrador de testamento</strong>. Para que tenga validez legal en Chile,
+                        debes llevarlo a un <strong>notario público</strong> para firmarlo ante testigos conforme al
                         artículo 1011 y siguientes del Código Civil.
                       </p>
                     </div>
@@ -742,29 +742,29 @@ export default function FormularioPage() {
             {/* Navigation Buttons Mejorados */}
             <div className="flex justify-between mt-10 pt-8 border-t-2 border-gray-100">
               {step > 1 && (
-                <button 
-                  type="button" 
-                  onClick={prevStep} 
+                <button
+                  type="button"
+                  onClick={prevStep}
                   className="flex items-center gap-2 px-6 py-3 border-2 border-gray-300 rounded-xl hover:bg-gray-50 transition font-semibold text-gray-700 hover:border-gray-400"
                 >
                   <ArrowLeft className="w-5 h-5" />
                   Anterior
                 </button>
               )}
-              
+
               {step < 4 ? (
-                <button 
-                  type="button" 
-                  onClick={nextStep} 
+                <button
+                  type="button"
+                  onClick={nextStep}
                   className="ml-auto flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-xl hover:from-blue-700 hover:to-blue-800 transition font-semibold shadow-lg hover:shadow-xl transform hover:scale-105"
                 >
                   Siguiente
                   <ArrowRight className="w-5 h-5" />
                 </button>
               ) : (
-                <button 
-                  type="submit" 
-                  disabled={isGenerating} 
+                <button
+                  type="submit"
+                  disabled={isGenerating}
                   className="ml-auto flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-green-600 to-green-700 text-white rounded-xl hover:from-green-700 hover:to-green-800 transition font-bold shadow-xl disabled:opacity-50 disabled:cursor-not-allowed hover:scale-105 transform text-lg"
                 >
                   {isGenerating ? (
