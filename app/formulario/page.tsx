@@ -631,12 +631,13 @@ export default function FormularioPage() {
                     <div>
                       <p className="text-sm font-semibold text-blue-900 mb-1">Importante - Legislación Chilena</p>
                       <p className="text-sm text-blue-800">
-                        En Chile, la ley protege a tu familia más cercana. Si tienes hijos, cónyuge o padres con derecho a heredarte, tus bienes se dividen en tres partes:
+                        En Chile, la ley protege a tu familia más cercana. Si tienes hijos u otros descendientes, cónyuge o conviviente civil, o padres u otros ascendientes, tus bienes se dividen en tres partes:
+
                         50 % legítima: es para tus herederos forzosos y no puedes cambiarla.
-                        25 % mejoras: solo puede favorecer a tus hijos, cónyuge o padres. Sirve, por ejemplo, para dar más a uno de ellos.
+                        25 % mejoras: puedes usarla para favorecer a tu cónyuge o conviviente civil, a tus descendientes o a tus ascendientes. Sirve, por ejemplo, para dar más a uno de tus hijos.
                         25 % libre disposición: puedes dejarla a quien quieras, incluso a personas fuera de tu familia.
-                        Si no tienes herederos forzosos, puedes distribuir el 100 %.
-                        Si tienes ascendientes pero no hijos ni conyuges, la ley elimina la cuarta de mejoras, por lo que el 50 % va obligatorio a tus padres y el otro 50 % pasa a ser de libre disposición.
+
+                        La misma división se aplica aunque solo tengas padres, o solo cónyuge. Si no tienes ninguno de estos herederos, puedes distribuir libremente el 100 %.
 
                       </p>
                     </div>
